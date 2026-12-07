@@ -1,0 +1,8 @@
+langchain
+pandas
+python-dotenv
+langchain-groq
+duckdb
+streamlit
+langgraph-checkpoint-sqlite
+openpyxl
