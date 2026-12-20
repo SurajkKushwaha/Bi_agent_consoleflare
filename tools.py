@@ -38,7 +38,8 @@ def get_schema(table_name : str) -> str:
 
     except duckdb.Error as exc:
         return f"Could not inspect table '{table_name}': {exc}"
-
+    finally:
+        connection.close()
     columns_text = columns[["column_name", "column_type"]].to_string(index=False)
     rows_text = rows.to_string(index=False)
 
@@ -76,7 +77,7 @@ def run_sql(query:str) -> str:
             return f'BLOCKED {word} is not allowed.Only SELECT Queries are allowed.'
 
     if 'LIMIT' not in cleaned_query:
-        cleaned_query += 'LIMIT 200'
+        cleaned_query += ' LIMIT 100'
 
     connection = duckdb.connect(DB_PATH,read_only=True)
 
